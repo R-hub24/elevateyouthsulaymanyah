@@ -16,1200 +16,750 @@
     --light-green:#d8f3dc;
     --soft-green:#eef8f0;
     --bg-color:#f4f9f4;
-    --white:#fff;
     --text-dark:#212529;
     --border-color:#ced4da;
     --danger:#c1121f;
 }
 
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-    font-family:'Noto Kufi Arabic',sans-serif;
-}
-
-body {
-    background:var(--bg-color);
-    color:var(--text-dark);
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-}
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Noto Kufi Arabic',sans-serif; }
+body { background:var(--bg-color); color:var(--text-dark); min-height:100vh; display:flex; flex-direction:column; }
 
 header {
     background:linear-gradient(135deg,var(--primary-green),var(--secondary-green));
-    color:white;
-    padding:1.8rem 1rem;
-    text-align:center;
+    color:white; padding:1.8rem 1rem; text-align:center;
     box-shadow:0 4px 12px rgba(0,0,0,.12);
 }
+header h1 { font-size:1.35rem; font-weight:700; }
 
-header h1 {
-    font-size:1.35rem;
-    font-weight:700;
-}
+.container { max-width:960px; margin:2rem auto; padding:0 1rem; flex:1; width:100%; }
 
-.container {
-    max-width:920px;
-    margin:2rem auto;
-    padding:0 1rem;
-    flex:1;
-    width:100%;
+.welcome-card, .card {
+    background:white; border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    border:1px solid #e2e8f0; margin-bottom:2rem; overflow:hidden;
 }
-
-.welcome-card {
-    background:white;
-    border-radius:20px;
-    box-shadow:0 12px 32px rgba(27,67,50,.1);
-    padding:2.5rem 2rem;
-    text-align:center;
-    border:1px solid #dce8df;
-}
+.welcome-card { padding:2.5rem 2rem; text-align:center; border-color:#dce8df; }
 
 .welcome-slogan {
-    display:inline-block;
-    background:var(--light-green);
-    color:var(--primary-green);
-    font-weight:900;
-    font-size:1.4rem;
-    padding:.7rem 1.8rem;
-    border-radius:50px;
-    margin-bottom:1.5rem;
+    display:inline-block; background:var(--light-green); color:var(--primary-green);
+    font-weight:900; font-size:1.35rem; padding:.7rem 1.8rem; border-radius:50px; margin-bottom:1.5rem;
 }
+.welcome-text { max-width:680px; margin:0 auto 2rem; font-size:1.05rem; line-height:2; color:#2b3a32; font-weight:500; }
 
-.welcome-text {
-    max-width:680px;
-    margin:0 auto 2.2rem;
-    font-size:1.08rem;
-    line-height:2;
-    color:#2b3a32;
-    font-weight:500;
+.btn-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+.start-btn, .secondary-btn, .danger-btn {
+    border:none; padding:12px 22px; font-size:1rem; font-weight:700;
+    border-radius:12px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
 }
-
 .start-btn {
     background:linear-gradient(135deg,var(--secondary-green),var(--primary-green));
-    color:white;
-    border:none;
-    padding:15px 42px;
-    font-size:1.15rem;
-    font-weight:700;
-    border-radius:12px;
-    cursor:pointer;
-    box-shadow:0 6px 18px rgba(27,67,50,.25);
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
+    color:white; box-shadow:0 6px 18px rgba(27,67,50,.25);
 }
+.start-btn:hover { transform:translateY(-2px); }
+.secondary-btn { background:var(--light-green); color:var(--primary-green); }
+.danger-btn { background:#fff5f5; color:var(--danger); border:1px solid #f5c2c7; }
+.danger-btn:hover { background:#ffe3e3; }
 
-.start-btn:hover {
-    transform:translateY(-2px);
+.card-header { background:var(--primary-green); color:white; padding:1.3rem; text-align:center; position:relative; }
+.card-header h2 { color:var(--light-green); font-size:1.35rem; }
+.leader-badge {
+    display:inline-block; margin-top:6px; background:rgba(255,255,255,.16);
+    color:white; padding:4px 12px; border-radius:999px; font-size:.88rem; font-weight:700;
 }
-
-.card {
-    background:white;
-    border-radius:16px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    overflow:hidden;
-    border:1px solid #e2e8f0;
-    margin-bottom:2rem;
-}
-
-.card-header {
-    background:var(--primary-green);
-    color:white;
-    padding:1.4rem;
-    text-align:center;
-    position:relative;
-}
-
-.card-header h2 {
-    color:var(--light-green);
-    font-size:1.4rem;
-}
-
 .back-home-btn {
-    position:absolute;
-    right:16px;
-    top:50%;
-    transform:translateY(-50%);
-    background:rgba(255,255,255,.15);
-    color:white;
-    border:1px solid rgba(255,255,255,.3);
-    padding:6px 12px;
-    border-radius:8px;
-    cursor:pointer;
+    position:absolute; right:16px; top:50%; transform:translateY(-50%);
+    background:rgba(255,255,255,.15); color:white; border:1px solid rgba(255,255,255,.3);
+    padding:6px 12px; border-radius:8px; cursor:pointer;
 }
+.card-body { padding:2rem; }
 
-.card-body {
-    padding:2rem;
+.form-group { margin-bottom:1.25rem; }
+label { display:block; margin-bottom:.42rem; font-weight:700; color:var(--primary-green); font-size:.94rem; }
+.req { color:var(--danger); }
+
+input, select {
+    width:100%; padding:11px 14px; border:1px solid var(--border-color);
+    border-radius:8px; font-size:.95rem; background:#fafafa;
 }
-
-.form-group {
-    margin-bottom:1.35rem;
-}
-
-label {
-    display:block;
-    margin-bottom:.45rem;
-    font-weight:700;
-    color:var(--primary-green);
-    font-size:.95rem;
-}
-
-.req {
-    color:var(--danger);
-}
-
-input[type="text"],
-input[type="tel"],
-input[type="email"],
-input[type="number"],
-select {
-    width:100%;
-    padding:11px 14px;
-    border:1px solid var(--border-color);
-    border-radius:8px;
-    font-size:.95rem;
-    background:#fafafa;
-}
-
-input:focus,select:focus {
-    outline:none;
-    border-color:var(--accent-green);
-    background:white;
+input:focus, select:focus {
+    outline:none; border-color:var(--accent-green); background:white;
     box-shadow:0 0 0 3px rgba(64,145,108,.15);
 }
 
 .dynamic-box {
-    background:var(--soft-green);
-    padding:1.2rem;
-    border-radius:10px;
-    border:1px solid #b7e4c7;
-    margin-top:.8rem;
-    margin-bottom:1.3rem;
-    display:none;
+    background:var(--soft-green); padding:1.15rem; border-radius:10px;
+    border:1px solid #b7e4c7; margin:.8rem 0 1.25rem; display:none;
 }
-
 .voter-warning-red {
-    display:none;
-    margin-top:.6rem;
-    padding:10px 12px;
-    border-radius:8px;
-    background:#fff5f5;
-    border:1px solid #f5c2c7;
-    color:var(--danger);
-    font-weight:700;
-    font-size:.92rem;
+    display:none; margin-top:.6rem; padding:10px 12px; border-radius:8px;
+    background:#fff5f5; border:1px solid #f5c2c7; color:var(--danger); font-weight:700; font-size:.92rem;
 }
-
-.team-input {
-    margin-bottom:.75rem;
-}
+.team-member-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
 
 .submit-btn {
-    background:var(--secondary-green);
-    color:white;
-    border:none;
-    width:100%;
-    padding:14px;
-    font-size:1.08rem;
-    font-weight:700;
-    border-radius:10px;
-    cursor:pointer;
-    margin-top:.8rem;
+    background:var(--secondary-green); color:white; border:none; width:100%;
+    padding:14px; font-size:1.06rem; font-weight:700; border-radius:10px; cursor:pointer;
 }
+.submit-btn:hover:not(:disabled) { background:var(--primary-green); }
+.submit-btn:disabled { opacity:.7; cursor:not-allowed; }
 
-.submit-btn:hover:not(:disabled) {
-    background:var(--primary-green);
-}
-
-.submit-btn:disabled {
-    opacity:.7;
-    cursor:not-allowed;
-}
+.alert-box { padding:10px 14px; border-radius:8px; margin-bottom:14px; font-weight:700; display:none; overflow-wrap:anywhere; }
+.alert-err { background:#fff5f5; color:var(--danger); border:1px solid #f5c2c7; }
+.alert-ok { background:#eef8f0; color:var(--primary-green); border:1px solid #b7e4c7; }
 
 #successSection {
-    display:none;
-    text-align:center;
-    background:white;
-    padding:2.5rem 2rem;
-    border-radius:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,.09);
-    border:2px solid var(--accent-green);
+    display:none; text-align:center; background:white; padding:2.5rem 2rem;
+    border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.09); border:2px solid var(--accent-green);
 }
-
-.success-icon {
-    font-size:3.5rem;
-    color:var(--secondary-green);
-    margin-bottom:1rem;
-}
-
+.success-icon { font-size:3.5rem; color:var(--secondary-green); margin-bottom:1rem; }
 .congrats-banner {
-    background:var(--light-green);
-    color:var(--primary-green);
-    padding:1.4rem;
-    border-radius:12px;
-    font-size:1.2rem;
-    font-weight:800;
-    line-height:1.8;
-    margin:1rem auto 1.8rem;
-    max-width:650px;
+    background:var(--light-green); color:var(--primary-green); padding:1.4rem;
+    border-radius:12px; font-size:1.18rem; font-weight:800; line-height:1.8; margin:1rem auto 1.8rem; max-width:650px;
 }
 
-#adminSection {
-    display:none;
-    margin-top:2rem;
+.teams-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-top:14px; }
+.team-tile {
+    border:1.5px solid var(--secondary-green); border-radius:12px; padding:14px;
+    background:#f8fcf9; display:flex; flex-direction:column; gap:8px;
 }
+.team-tile h4 { color:var(--primary-green); }
+.tile-actions { display:flex; gap:8px; flex-wrap:wrap; }
 
-.admin-cards-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-    gap:1.5rem;
-    margin-top:1rem;
-}
-
-.member-id-card {
-    background:linear-gradient(145deg,#fff,#f3faf5);
-    border:2px solid var(--secondary-green);
-    border-radius:14px;
-    overflow:hidden;
-}
-
-.member-id-header {
-    background:linear-gradient(135deg,var(--primary-green),var(--secondary-green));
-    color:white;
-    padding:12px 16px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:8px;
-}
-
-.member-id-badge {
-    background:var(--light-green);
-    color:var(--primary-green);
-    font-size:.78rem;
-    font-weight:800;
-    padding:3px 9px;
-    border-radius:20px;
-}
-
-.member-id-body {
-    padding:14px 16px;
-    font-size:.9rem;
-    line-height:1.8;
-    overflow-wrap:anywhere;
-}
-
-.member-id-body p {
-    border-bottom:1px dashed #dce7df;
-    padding:4px 0;
-}
-
-.sub-list-box {
-    background:#eef8f0;
-    border-radius:8px;
-    padding:8px 10px;
-    margin-top:6px;
-    font-size:.85rem;
-}
-
-.admin-btn-container {
-    text-align:center;
-    margin:2.5rem 0;
-}
-
-.admin-login-btn {
-    background:transparent;
-    color:#6c757d;
-    border:1px dashed #ced4da;
-    padding:8px 20px;
-    border-radius:50px;
-    cursor:pointer;
-}
+table { width:100%; border-collapse:collapse; margin-top:14px; font-size:.9rem; }
+th, td { border:1px solid #dce8df; padding:9px 10px; text-align:right; }
+th { background:var(--primary-green); color:white; }
 
 @media(max-width:600px) {
-    .card-body {
-        padding:1.2rem;
-    }
-
-    .back-home-btn {
-        position:static;
-        transform:none;
-        margin-bottom:8px;
-    }
-
-    .card-header {
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-    }
-}
-
-@media print {
-    body * {
-        visibility:hidden;
-    }
-
-    #adminSection,#adminSection * {
-        visibility:visible;
-    }
-
-    #adminSection {
-        position:absolute;
-        left:0;
-        top:0;
-        width:100%;
-        margin:0;
-    }
-
-    .no-print {
-        display:none!important;
-    }
+    .card-body { padding:1.2rem; }
+    .team-member-row { grid-template-columns:1fr; }
+    .back-home-btn { position:static; transform:none; margin-bottom:8px; }
+    .card-header { display:flex; flex-direction:column; align-items:center; }
 }
 </style>
 </head>
 
 <body>
-
-<header class="no-print">
+<header>
     <h1>مەڵبەندی ١ی سلێمانی</h1>
     <h1>بەشی گەنجان</h1>
 </header>
 
 <div class="container">
 
-<!-- لاپەڕەی یەکەم -->
-<section class="welcome-card no-print" id="landingSection">
-
-    <div class="welcome-slogan">
-        ئێمە بۆ یەکێتی و یەکێتیش بۆ هەمووان
-    </div>
-
-    <p class="welcome-text">
-        پێکەوە خزمەتی شار و وڵات دەکەین،
-        هانی خۆمان و گەنجان دەدەین بۆ بنیاتنان و داهێنان،
-        وە پێکەوە ئەو دەرگایانە دەکەینەوە کە بە تەنها ناکرێنەوە.
-    </p>
-
-    <button type="button" class="start-btn" onclick="openFormPage()">
-        <i class="fa-solid fa-user-plus"></i>
-        تۆمارکردن
-    </button>
-
-</section>
-
-
-<!-- لاپەڕەی دووەم: فۆرمی تۆمارکردن -->
-<div class="card no-print" id="formCard" style="display:none;">
-
-    <div class="card-header">
-
-        <button type="button" class="back-home-btn" onclick="backToLanding()">
-            <i class="fa-solid fa-arrow-right"></i>
-            دەستپێک
-        </button>
-
-        <h2>فۆرمی تۆمارکردنی ئەندام</h2>
-
-    </div>
-
-    <div class="card-body">
-
-        <form id="regForm" onsubmit="submitData(event)">
-
-            <div class="form-group">
-                <label>ناوی سیانی <span class="req">*</span></label>
-                <input type="text" id="fullName" required
-                placeholder="ناوی سیانی بنووسە"
-                oninput="validateKurdish(this)">
-            </div>
-
-            <div class="form-group">
-                <label>ژمارە تەلەفۆن <span class="req">*</span></label>
-                <input type="tel" id="phone" required
-                placeholder="0770XXXXXXX"
-                oninput="validateEnglishNumbers(this)">
-            </div>
-
-            <div class="form-group">
-                <label>ڕەگەز <span class="req">*</span></label>
-                <select id="gender" required>
-                    <option value="">ڕەگەز هەڵبژێرە</option>
-                    <option value="نێر">نێر</option>
-                    <option value="مێ">مێ</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>ئیمەیل <span class="req">*</span></label>
-                <input type="email" id="email" required
-                placeholder="example@email.com">
-            </div>
-
-            <div class="form-group">
-                <label>ناوی شار <span class="req">*</span></label>
-                <select id="city" required>
-                    <option value="">شار هەڵبژێرە</option>
-                    <option value="سلێمانی">سلێمانی</option>
-                    <option value="شارباژێر">شارباژێر</option>
-                    <option value="چەمچەماڵ">چەمچەماڵ</option>
-                    <option value="دەربەندیخان">دەربەندیخان</option>
-                    <option value="کەلار">کەلار</option>
-                    <option value="ڕانیە">ڕانیە</option>
-                    <option value="قەڵادزێ">قەڵادزێ</option>
-                    <option value="شارەزوور">شارەزوور</option>
-                    <option value="هەڵەبجە">هەڵەبجە</option>
-                    <option value="پێنجۆێن">پێنجۆێن</option>
-                    <option value="سەیدسادق">سەیدسادق</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>سنوری کۆمیتە <span class="req">*</span></label>
-                <select id="committee" required>
-                    <option value="">کۆمیتە هەڵبژێرە</option>
-                    <option>کۆمیتەی ١</option>
-                    <option>کۆمیتەی ٢</option>
-                    <option>کۆمیتەی ٣</option>
-                    <option>کۆمیتەی ٤</option>
-                    <option>کۆمیتەی ٥</option>
-                    <option>کۆمیتەی ٦</option>
-                    <option>کۆمیتەی ٧</option>
-                    <option>کۆمیتەی ٨</option>
-                    <option>کۆمیتەی ٩</option>
-                    <option>کۆمیتەی ١٠</option>
-                    <option>کۆمیتەی ١١</option>
-                    <option>کۆمیتەی ١٢</option>
-                    <option>کۆمیتەی ١٣</option>
-                    <option>کۆمیتەی ١٤</option>
-                    <option>کۆمیتەی ١٥</option>
-                    <option>کۆمیتەی ١٦</option>
-                    <option>کۆمیتەی١٧</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>ئاستی خوێندن <span class="req">*</span></label>
-                <select id="educationLevel" onchange="checkEducationLevel()" required>
-                    <option value="">ئاستی خوێندن هەڵبژێرە</option>
-                    <option value="ئامادەیی">خوێندکاری ئامادەیی</option>
-                    <option value="پەیمانگا">خوێندکاری پەیمانگا</option>
-                    <option value="زانکۆ">خوێندکاری زانکۆ</option>
-                    <option value="دەرچوو">دەرچوو</option>
-                </select>
-            </div>
-
-            <div id="educationExtraBox" class="dynamic-box">
-                <label id="eduLabel"></label>
-                <input type="text" id="educationDetail"
-                oninput="validateKurdish(this)">
-            </div>
-
-            <div class="form-group">
-                <label>تەمەن <span class="req">*</span></label>
-                <input type="number" id="age" min="1" max="120"
-                required placeholder="تەمەن بنووسە">
-            </div>
-
-            <!-- دۆخی کارتی دەنگدان -->
-            <div class="form-group">
-                <label>دۆخی کارتی دەنگدان <span class="req">*</span></label>
-                <select id="voterStatus" onchange="checkVoterStatus()" required>
-                    <option value="">هەڵبژێرە</option>
-                    <option value="وەرگرتۆتەوە">وەرگرتۆتەوە</option>
-                    <option value="وەرم نەگرتۆتەوە">وەرم نەگرتۆتەوە</option>
-                </select>
-
-                <div id="voterCardInputBox" class="dynamic-box">
-                    <label>ژمارەی کارتی دەنگدان <span class="req">*</span></label>
-                    <input type="text" id="voterCard"
-                    placeholder="ژمارەی کارتی دەنگدان بنووسە"
-                    oninput="validateEnglishNumbers(this)">
-                </div>
-
-                <div id="voterNotReceivedMsg" class="voter-warning-red">
-                    تکایە بە زوترین کات بچۆ وەریبگرەوە
-                </div>
-            </div>
-
-            <!-- هەڵبژاردنی جۆری ئەندامێتی لێرەیە -->
-            <div class="form-group">
-                <label>جۆری ئەندامێتی <span class="req">*</span></label>
-
-                <select id="membershipType"
-                onchange="checkMembershipType()" required>
-
-                    <option value="">جۆری ئەندامێتی هەڵبژێرە</option>
-                    <option value="ئەندام">ئەندام</option>
-                    <option value="بەرپرسی تیم">بەرپرسی تیم</option>
-
-                </select>
-            </div>
-
-            <!-- ئەگەر بەرپرسی تیم هەڵبژێردرا -->
-            <div id="teamMembersBox" class="dynamic-box">
-
-                <label>
-                    ناوی تەواوی هەر ١٠ ئەندامی تیمەکە بنووسە:
-                </label>
-
-                <div id="tenInputsContainer"></div>
-
-            </div>
-
-            <button type="submit" class="submit-btn" id="submitBtn">
-                تۆمارکردن
+    <section class="welcome-card" id="landingSection">
+        <div class="welcome-slogan">ئێمە بۆ یەکێتی و یەکێتیش بۆ هەمووان</div>
+        <p class="welcome-text">
+            پێکەوە خزمەتی شار و وڵات دەکەین، هانی خۆمان و گەنجان دەدەین بۆ بنیاتنان و داهێنان،
+            وە پێکەوە ئەو دەرگایانە دەکەینەوە کە بە تەنها ناکرێنەوە.
+        </p>
+        <div class="btn-row">
+            <button type="button" class="start-btn" onclick="openFormPage()">
+                <i class="fa-solid fa-user-plus"></i> تۆمارکردن
             </button>
-
-        </form>
-
-    </div>
-</div>
-
-
-<!-- پەیامی سەرکەوتن -->
-<div id="successSection" class="no-print">
-
-    <div class="success-icon">
-        <i class="fa-solid fa-circle-check"></i>
-    </div>
-
-    <div class="congrats-banner">
-        پیرۆزە! تۆ ئێستا ئەندامێکی چالاک و خۆبەخشیت
-        لە بەشی گەنجانی مەڵبەندی ١ی سلێمانی
-        یەکێتیی نیشتیمانیی کوردستان.
-    </div>
-
-    <button type="button" class="start-btn" onclick="resetAndOpenForm()">
-        تۆمارکردنێکی تر
-    </button>
-
-</div>
-
-
-<!-- بەشی بەڕێوەبەر -->
-<div id="adminSection" class="card">
-
-    <div class="card-header" style="background:#212529;">
-        <h2>بەشی بەڕێوەبەر - هەویەی تۆمارکراوەکان</h2>
-    </div>
-
-    <div class="card-body">
-
-        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px;">
-
-            <div style="display:flex;gap:8px;">
-
-                <button type="button" onclick="hideAdmin()"
-                style="padding:7px 15px;background:#dc3545;color:white;border:none;border-radius:6px;cursor:pointer;">
-                    داخستنی بەش
-                </button>
-
-                <button type="button" onclick="window.print()"
-                style="padding:7px 15px;background:var(--primary-green);color:white;border:none;border-radius:6px;cursor:pointer;">
-                    <i class="fa-solid fa-print"></i>
-                    چاپکردن
-                </button>
-
-            </div>
-
-            <div id="loginCountDisplay"></div>
-
+            <button type="button" class="secondary-btn" onclick="openTeamsHub()">
+                <i class="fa-solid fa-users"></i> بەشی تیمەکان
+            </button>
         </div>
+    </section>
 
-        <div id="adminCardsContent">بارکردنی هەویەکان...</div>
+    <div class="card" id="formCard" style="display:none;">
+        <div class="card-header">
+            <button type="button" class="back-home-btn" onclick="backToLanding()">
+                <i class="fa-solid fa-arrow-right"></i> دەستپێک
+            </button>
+            <h2>فۆرمی تۆمارکردنی ئەندام</h2>
+        </div>
+        <div class="card-body">
+            <div id="regAlert" class="alert-box"></div>
+            <form id="regForm" onsubmit="submitData(event)">
+                <div class="form-group">
+                    <label>ناوی سیانی <span class="req">*</span></label>
+                    <input type="text" id="fullName" required placeholder="ناوی سیانی بنووسە" oninput="validateKurdish(this)">
+                </div>
 
+                <div class="form-group">
+                    <label>ژمارە تەلەفۆن <span class="req">*</span></label>
+                    <input type="tel" id="phone" required placeholder="0770XXXXXXX" oninput="validateEnglishNumbers(this)">
+                </div>
+
+                <div class="form-group">
+                    <label>ڕەگەز <span class="req">*</span></label>
+                    <select id="gender" required>
+                        <option value="">ڕەگەز هەڵبژێرە</option>
+                        <option value="نێر">نێر</option>
+                        <option value="مێ">مێ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ئیمەیل <span class="req">*</span></label>
+                    <input type="email" id="email" required placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>ناوی شار <span class="req">*</span></label>
+                    <select id="city" required>
+                        <option value="">شار هەڵبژێرە</option>
+                        <option value="سلێمانی">سلێمانی</option>
+                        <option value="شارباژێر">شارباژێر</option>
+                        <option value="چەمچەماڵ">چەمچەماڵ</option>
+                        <option value="دەربەندیخان">دەربەندیخان</option>
+                        <option value="کەلار">کەلار</option>
+                        <option value="ڕانیە">ڕانیە</option>
+                        <option value="قەڵادزێ">قەڵادزێ</option>
+                        <option value="شارەزوور">شارەزوور</option>
+                        <option value="هەڵەبجە">هەڵەبجە</option>
+                        <option value="پێنجۆێن">پێنجۆێن</option>
+                        <option value="سەیدسادق">سەیدسادق</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>سنوری کۆمیتە <span class="req">*</span></label>
+                    <select id="committee" required>
+                        <option value="">کۆمیتە هەڵبژێرە</option>
+                        <option>کۆمیتەی ١</option><option>کۆمیتەی ٢</option><option>کۆمیتەی ٣</option><option>کۆمیتەی ٤</option>
+                        <option>کۆمیتەی ٥</option><option>کۆمیتەی ٦</option><option>کۆمیتەی ٧</option><option>کۆمیتەی ٨</option>
+                        <option>کۆمیتەی ٩</option><option>کۆمیتەی ١٠</option><option>کۆمیتەی ١١</option><option>کۆمیتەی ١٢</option>
+                        <option>کۆمیتەی ١٣</option><option>کۆمیتەی ١٤</option><option>کۆمیتەی ١٥</option><option>کۆمیتەی ١٦</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>تیم (ئەگەر هەیە)</label>
+                    <select id="memberTeamSelect">
+                        <option value="">بێ تیم / گشتی</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ئاستی خوێندن <span class="req">*</span></label>
+                    <select id="educationLevel" onchange="checkEducationLevel()" required>
+                        <option value="">ئاستی خوێندن هەڵبژێرە</option>
+                        <option value="ئامادەیی">خوێندکاری ئامادەیی</option>
+                        <option value="پەیمانگا">خوێندکاری پەیمانگا</option>
+                        <option value="زانکۆ">خوێندکاری زانکۆ</option>
+                        <option value="دەرچوو">دەرچوو</option>
+                    </select>
+                </div>
+
+                <div id="educationExtraBox" class="dynamic-box">
+                    <label id="eduLabel"></label>
+                    <input type="text" id="educationDetail" oninput="validateKurdish(this)">
+                </div>
+
+                <div class="form-group">
+                    <label>تەمەن <span class="req">*</span></label>
+                    <input type="number" id="age" min="1" max="120" required placeholder="تەمەن بنووسە">
+                </div>
+
+                <div class="form-group">
+                    <label>دۆخی کارتی دەنگدان <span class="req">*</span></label>
+                    <select id="voterStatus" onchange="checkVoterStatus()" required>
+                        <option value="">هەڵبژێرە</option>
+                        <option value="وەرگرتۆتەوە">وەرگرتۆتەوە</option>
+                        <option value="وەرم نەگرتۆتەوە">وەرم نەگرتۆتەوە</option>
+                    </select>
+                    <div id="voterCardInputBox" class="dynamic-box">
+                        <label>ژمارەی کارتی دەنگدان <span class="req">*</span></label>
+                        <input type="text" id="voterCard" placeholder="ژمارەی کارتی دەنگدان بنووسە" oninput="validateEnglishNumbers(this)">
+                    </div>
+                    <div id="voterNotReceivedMsg" class="voter-warning-red">
+                        تکایە بە زوترین کات بچۆ وەریبگرەوە
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>جۆری ئەندامێتی <span class="req">*</span></label>
+                    <select id="membershipType" onchange="checkMembershipType()" required>
+                        <option value="">جۆری ئەندامێتی هەڵبژێرە</option>
+                        <option value="ئەندام">ئەندام</option>
+                        <option value="بەرپرسی تیم">بەرپرسی تیم</option>
+                    </select>
+                </div>
+
+                <div id="teamMembersBox" class="dynamic-box">
+                    <label>ناو و ژمارەی مۆبایلی هەر ١٠ ئەندامی تیمەکە بنووسە:</label>
+                    <div id="tenInputsContainer"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">تۆمارکردن</button>
+            </form>
+        </div>
     </div>
+
+    <div id="successSection">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="congrats-banner">
+            پیرۆزە! تۆ ئێستا ئەندامێکی چالاک و خۆبەخشیت لە بەشی گەنجانی مەڵبەندی ١ی سلێمانی یەکێتیی نیشتیمانیی کوردستان.
+        </div>
+        <button type="button" class="start-btn" onclick="resetAndOpenForm()">تۆمارکردنێکی تر</button>
+    </div>
+
+    <div class="card" id="teamsHubCard" style="display:none;">
+        <div class="card-header">
+            <button type="button" class="back-home-btn" onclick="backToLanding()">دەستپێک</button>
+            <h2>بەشی تیمەکان</h2>
+        </div>
+        <div class="card-body">
+            <div id="createTeamAlert" class="alert-box"></div>
+
+            <!-- هەنگاوی ١: دروستکردنی ئەکاونت و ناوی بەرپرسی تیم -->
+            <form id="step1AccountForm" onsubmit="createAccountStep1(event)" style="background:#f8fcf9;padding:16px;border-radius:12px;border:1px solid #dce8df;margin-bottom:20px;">
+                <h3 style="margin-bottom:12px;color:var(--primary-green);">هەنگاوی ١: دروستکردنی یوزەرنەیم و پاسۆرد</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+                    <input type="text" id="newTeamName" placeholder="ناوی تیم" required>
+                    <input type="text" id="newLeaderName" placeholder="ناوی بەرپرسی تیم" required oninput="validateKurdish(this)">
+                    <input type="text" id="newTeamUser" placeholder="یوزەرنەیم" required>
+                    <input type="password" id="newTeamPass" placeholder="پاسۆرد (٤+ پیت)" required minlength="4">
+                </div>
+                <button type="submit" id="step1Btn" class="start-btn" style="justify-content:center;width:100%;margin-top:10px;">دروستکردن و چوون بۆ ٢٠ ئەندام</button>
+            </form>
+
+            <!-- هەنگاوی ٢: داخلکردنی ٢٠ ئەندامەکە -->
+            <form id="step2MembersForm" onsubmit="saveTwentyMembersStep2(event)" style="display:none;background:#f8fcf9;padding:16px;border-radius:12px;border:2px solid var(--secondary-green);margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <h3 id="step2Title" style="color:var(--primary-green);">هەنگاوی ٢: داخلکردنی ٢٠ ئەندام</h3>
+                    <button type="button" class="secondary-btn" style="padding:8px 14px;font-size:.9rem;" onclick="cancelStep2()">گۆڕینی ئەکاونت</button>
+                </div>
+                <div id="twentyInputsContainer"></div>
+                <button type="submit" id="step2Btn" class="start-btn" style="justify-content:center;width:100%;margin-top:10px;">پاشەکەوتکردنی ٢٠ ئەندامەکە</button>
+            </form>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <p>تیمێک هەڵبژێرە و بە <strong>یوزەرنەیم و پاسۆرد</strong> بچۆ ژوورەوە:</p>
+                <button type="button" class="secondary-btn" onclick="loadTeamsFromSheet(true)">
+                    <i class="fa-solid fa-rotate"></i> نوێکردنەوەی تیمەکان
+                </button>
+            </div>
+            <div id="teamsListGrid" class="teams-grid">بارکردنی تیمەکان...</div>
+        </div>
+    </div>
+
+    <div class="card" id="teamLoginCard" style="display:none;">
+        <div class="card-header">
+            <button type="button" class="back-home-btn" onclick="openTeamsHub()">تیمەکان</button>
+            <h2 id="teamLoginTitle">چوونەژوورەوەی تیم</h2>
+        </div>
+        <div class="card-body">
+            <div id="teamLoginAlert" class="alert-box"></div>
+            <form onsubmit="loginTeamLeader(event)">
+                <div class="form-group">
+                    <label>یوزەرنەیم</label>
+                    <input type="text" id="teamUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>پاسۆرد</label>
+                    <input type="password" id="teamPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">چوونەژوورەوە</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" id="teamDashboardCard" style="display:none;">
+        <div class="card-header">
+            <button type="button" class="back-home-btn" onclick="logoutTeam()">چوونەدەرەوە</button>
+            <h2 id="teamDashTitle">داشبۆردی تیم</h2>
+            <div id="teamLeaderBadge" class="leader-badge"></div>
+        </div>
+        <div class="card-body">
+            <div id="teamDashAlert" class="alert-box"></div>
+            <form onsubmit="addTeamMember(event)" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;">
+                <div>
+                    <label>ناوی ئەندام</label>
+                    <input type="text" id="newTeamMemberName" required oninput="validateKurdish(this)">
+                </div>
+                <div>
+                    <label>ژمارەی مۆبایل</label>
+                    <input type="tel" id="newTeamMemberPhone" required placeholder="0770XXXXXXX" oninput="validateEnglishNumbers(this)">
+                </div>
+                <button type="submit" class="start-btn" style="padding:11px 18px;">زیادکردن</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr><th>#</th><th>ناوی ئەندام</th><th>ژمارەی مۆبایل</th></tr>
+                </thead>
+                <tbody id="teamMembersTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
 </div>
-
-
-<div class="admin-btn-container no-print">
-    <button type="button" class="admin-login-btn" onclick="checkAdminPassword()">
-        <i class="fa-solid fa-lock"></i>
-        Elevate youth
-    </button>
-</div>
-
-</div>
-
 
 <script>
+const scriptURL = 'https://script.google.com/macros/s/AKfycbzV2LGBNUOmQRsSwCxCRoxGW4zvwFey2cAU63hpF28d-9LcqUwuRSgaf1R9k1PhkXL13g/exec';
 
-// لینکی نوێی Web Appـی Google Apps Script
-const scriptURL = 'https://script.google.com/macros/s/AKfycbwasKRpkf4xWiZm-1r9Qx16n7FMXc1JTlK6ykgzs6J1tQ1Rw_8McQFjYsbmrz8muK1edw/exec';
+let teamsCache = [];
+let selectedTeam = null;
+let currentTeamSession = null;
+let pendingTeamAccount = null;
 
-const adminCode = "5791";
-
-const LOCAL_STORAGE_KEY = "ey_malband1_registered_members_v1";
-
-
-// دروستکردنی خانەکانی ١٠ ئەندام
-const tenContainer = document.getElementById('tenInputsContainer');
-
-for (let i = 1; i <= 10; i++) {
-
-    const div = document.createElement('div');
-
-    div.className = 'team-input';
-
-    div.innerHTML = `
-        <input type="text"
-        class="team-member-input"
-        placeholder="ناوی ئەندامی تیم ژمارە ${i}"
-        oninput="validateKurdish(this)">
-    `;
-
-    tenContainer.appendChild(div);
+function buildMemberRows(containerId, count, prefix) {
+    const container = document.getElementById(containerId);
+    for (let i = 1; i <= count; i++) {
+        const row = document.createElement('div');
+        row.className = 'team-member-row';
+        row.innerHTML = `
+            <input type="text" class="${prefix}-name" placeholder="ناوی ئەندامی ${i}" oninput="validateKurdish(this)">
+            <input type="tel" class="${prefix}-phone" placeholder="مۆبایلی ${i}" oninput="validateEnglishNumbers(this)">
+        `;
+        container.appendChild(row);
+    }
 }
 
+buildMemberRows('tenInputsContainer', 10, 'tm');
+buildMemberRows('twentyInputsContainer', 20, 'create-tm');
 
-// کردنەوەی فۆرمی تۆمارکردن
-function openFormPage() {
-
-    document.getElementById('landingSection').style.display = 'none';
-
-    document.getElementById('successSection').style.display = 'none';
-
-    document.getElementById('formCard').style.display = 'block';
-
-    window.scrollTo({top:0,behavior:'smooth'});
+function showSection(id) {
+    ['landingSection','formCard','successSection','teamsHubCard','teamLoginCard','teamDashboardCard']
+        .forEach(s => document.getElementById(s).style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function backToLanding() { showSection('landingSection'); }
+function openFormPage() { loadTeamsFromSheet(false); showSection('formCard'); }
+function openTeamsHub() { loadTeamsFromSheet(true); showSection('teamsHubCard'); }
 
-// گەڕانەوە بۆ لاپەڕەی سەرەتا
-function backToLanding() {
+function validateKurdish(el) { el.value = el.value.replace(/[a-zA-Z]/g, ''); }
+function validateEnglishNumbers(el) { el.value = el.value.replace(/[^0-9]/g, ''); }
 
-    document.getElementById('formCard').style.display = 'none';
-
-    document.getElementById('successSection').style.display = 'none';
-
-    document.getElementById('landingSection').style.display = 'block';
-
+function setAlert(id, msg, isError = true) {
+    const box = document.getElementById(id);
+    box.className = 'alert-box ' + (isError ? 'alert-err' : 'alert-ok');
+    box.innerText = msg;
+    box.style.display = 'block';
 }
 
+function checkEducationLevel() {
+    const level = document.getElementById('educationLevel').value;
+    const box = document.getElementById('educationExtraBox');
+    const lbl = document.getElementById('eduLabel');
+    const inp = document.getElementById('educationDetail');
+    if (!level) { box.style.display = 'none'; inp.removeAttribute('required'); inp.value = ''; return; }
+    box.style.display = 'block';
+    inp.setAttribute('required', 'true');
+    lbl.innerText = level === 'دەرچوو' ? 'ناوی زانکۆ و پەیمانگا و ئامادەیی:' : `ناوی ${level}:`;
+    inp.placeholder = level === 'دەرچوو' ? 'ناوی شوێنی خوێندن بنووسە' : `ناوی ${level} بنووسە`;
+}
 
-// تۆمارکردنێکی نوێ
-function resetAndOpenForm() {
+function checkVoterStatus() {
+    const st = document.getElementById('voterStatus').value;
+    const box = document.getElementById('voterCardInputBox');
+    const inp = document.getElementById('voterCard');
+    const warn = document.getElementById('voterNotReceivedMsg');
+    box.style.display = st === 'وەرگرتۆتەوە' ? 'block' : 'none';
+    warn.style.display = st === 'وەرم نەگرتۆتەوە' ? 'block' : 'none';
+    if (st === 'وەرگرتۆتەوە') inp.setAttribute('required', 'true');
+    else { inp.removeAttribute('required'); inp.value = ''; }
+}
 
-    document.getElementById('regForm').reset();
-
-    document.getElementById('educationExtraBox').style.display = 'none';
-
-    document.getElementById('voterCardInputBox').style.display = 'none';
-
-    document.getElementById('voterNotReceivedMsg').style.display = 'none';
-
-    document.getElementById('voterCard').removeAttribute('required');
-
-    document.getElementById('teamMembersBox').style.display = 'none';
-
-    document.getElementById('submitBtn').disabled = false;
-
-    document.getElementById('submitBtn').innerText = 'تۆمارکردن';
-
-    document.querySelectorAll('.team-member-input').forEach(input => {
-        input.removeAttribute('required');
+function checkMembershipType() {
+    const isLeader = document.getElementById('membershipType').value === 'بەرپرسی تیم';
+    document.getElementById('teamMembersBox').style.display = isLeader ? 'block' : 'none';
+    document.querySelectorAll('.tm-name, .tm-phone').forEach(inp => {
+        if (isLeader) inp.setAttribute('required', 'true');
+        else { inp.removeAttribute('required'); inp.value = ''; }
     });
+}
 
+function resetAndOpenForm() {
+    document.getElementById('regForm').reset();
+    checkEducationLevel();
+    checkVoterStatus();
+    checkMembershipType();
+    document.getElementById('regAlert').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
     openFormPage();
 }
 
-
-// پاککردنەوەی پیتی ئینگلیزی
-function validateKurdish(input) {
-
-    input.value = input.value.replace(/[a-zA-Z]/g,'');
-
-}
-
-
-// تەنها ژمارەی ئینگلیزی
-function validateEnglishNumbers(input) {
-
-    input.value = input.value.replace(/[^0-9]/g,'');
-
-}
-
-
-// ئاستی خوێندن
-function checkEducationLevel() {
-
-    const level = document.getElementById('educationLevel').value;
-
-    const extraBox = document.getElementById('educationExtraBox');
-
-    const eduLabel = document.getElementById('eduLabel');
-
-    const eduInput = document.getElementById('educationDetail');
-
-    if (!level) {
-
-        extraBox.style.display = 'none';
-
-        eduInput.removeAttribute('required');
-
-        eduInput.value = '';
-
-        return;
+async function apiCall(payload) {
+    const res = await fetch(scriptURL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+    });
+    const rawText = await res.text();
+    try {
+        return JSON.parse(rawText);
+    } catch {
+        throw new Error(`HTTP ${res.status}: ${rawText.slice(0, 140)}`);
     }
-
-    extraBox.style.display = 'block';
-
-    eduInput.setAttribute('required','true');
-
-    if (level === 'دەرچوو') {
-
-        eduLabel.innerText = 'ناوی زانکۆ و پەیمانگا و ئامادەیی:';
-
-        eduInput.placeholder = 'ناوی شوێنی خوێندن بنووسە';
-
-    } else {
-
-        eduLabel.innerText = `ناوی ${level}:`;
-
-        eduInput.placeholder = `ناوی ${level} بنووسە`;
-
-    }
-
 }
 
-
-// دۆخی کارتی دەنگدان
-function checkVoterStatus() {
-
-    const status = document.getElementById('voterStatus').value;
-
-    const inputBox = document.getElementById('voterCardInputBox');
-
-    const voterCardInput = document.getElementById('voterCard');
-
-    const warningMsg = document.getElementById('voterNotReceivedMsg');
-
-    if (status === 'وەرگرتۆتەوە') {
-
-        inputBox.style.display = 'block';
-
-        voterCardInput.setAttribute('required', 'true');
-
-        warningMsg.style.display = 'none';
-
-    } else if (status === 'وەرم نەگرتۆتەوە') {
-
-        inputBox.style.display = 'none';
-
-        voterCardInput.removeAttribute('required');
-
-        voterCardInput.value = '';
-
-        warningMsg.style.display = 'block';
-
-    } else {
-
-        inputBox.style.display = 'none';
-
-        voterCardInput.removeAttribute('required');
-
-        voterCardInput.value = '';
-
-        warningMsg.style.display = 'none';
-
-    }
-
-}
-
-
-// جۆری ئەندامێتی
-function checkMembershipType() {
-
-    const type = document.getElementById('membershipType').value;
-
-    const box = document.getElementById('teamMembersBox');
-
-    const teamInputs = document.querySelectorAll('.team-member-input');
-
-    if (type === 'بەرپرسی تیم') {
-
-        box.style.display = 'block';
-
-        teamInputs.forEach(input => {
-            input.setAttribute('required','true');
-        });
-
-    } else {
-
-        box.style.display = 'none';
-
-        teamInputs.forEach(input => {
-
-            input.removeAttribute('required');
-
-            input.value = '';
-
-        });
-
-    }
-
-}
-
-
-// پاشەکەوتکردنی ناوخۆیی
-function saveRecordLocally(record) {
-
-    const existing = JSON.parse(
-        localStorage.getItem(LOCAL_STORAGE_KEY) || '[]'
-    );
-
-    existing.unshift(record);
-
-    localStorage.setItem(
-        LOCAL_STORAGE_KEY,
-        JSON.stringify(existing)
-    );
-
-}
-
-
-// ناردنی زانیارییەکان
-async function submitData(e) {
-
+async function createAccountStep1(e) {
     e.preventDefault();
+    const btn = document.getElementById('step1Btn');
+    btn.disabled = true;
 
-    const submitBtn = document.getElementById('submitBtn');
+    const teamName = document.getElementById('newTeamName').value.trim();
+    const leaderName = document.getElementById('newLeaderName').value.trim();
+    const username = document.getElementById('newTeamUser').value.trim();
+    const password = document.getElementById('newTeamPass').value;
 
-    submitBtn.disabled = true;
+    try {
+        const res = await apiCall({ action: 'createTeam', teamName, leaderName, username, password });
+        if (!res.ok && res.status !== 'success') {
+            setAlert('createTeamAlert', res.message || 'هەڵە لە دروستکردنی ئەکاونت.', true);
+            btn.disabled = false;
+            return;
+        }
+        pendingTeamAccount = { teamName, leaderName, username, password };
+        document.getElementById('step1AccountForm').style.display = 'none';
+        document.getElementById('step2Title').innerText = `هەنگاوی ٢: داخلکردنی ٢٠ ئەندام بۆ تیمی (${teamName})`;
+        document.getElementById('step2MembersForm').style.display = 'block';
+        setAlert('createTeamAlert', 'ئەکاونت دروست کرا؛ ئێستا ٢٠ ئەندامەکە بنووسە.', false);
+    } catch (err) {
+        setAlert('createTeamAlert', 'کێشە لە پەیوەندی بە Google Sheet: ' + err.message, true);
+    } finally {
+        btn.disabled = false;
+    }
+}
 
-    submitBtn.innerText = 'چاوەڕوان بە ناردن...';
+function cancelStep2() {
+    pendingTeamAccount = null;
+    document.getElementById('step2MembersForm').reset();
+    document.getElementById('step2MembersForm').style.display = 'none';
+    document.getElementById('step1AccountForm').style.display = 'block';
+}
 
-    const fullNameVal = document.getElementById('fullName').value.trim();
+async function saveTwentyMembersStep2(e) {
+    e.preventDefault();
+    if (!pendingTeamAccount) return;
 
-    const phoneVal = document.getElementById('phone').value.trim();
-
-    const genderVal = document.getElementById('gender').value;
-
-    const emailVal = document.getElementById('email').value.trim();
-
-    const cityVal = document.getElementById('city').value;
-
-    const committeeVal = document.getElementById('committee').value;
-
-    const eduLevelVal = document.getElementById('educationLevel').value;
-
-    const eduDetailVal = document.getElementById('educationDetail').value.trim();
-
-    const ageVal = document.getElementById('age').value;
-
-    const voterStatusVal = document.getElementById('voterStatus').value;
-
-    const voterCardVal = voterStatusVal === 'وەرگرتۆتەوە'
-        ? document.getElementById('voterCard').value.trim()
-        : 'وەرنەگیراوە';
-
-    const typeVal = document.getElementById('membershipType').value;
-
-
+    const names = document.querySelectorAll('.create-tm-name');
+    const phones = document.querySelectorAll('.create-tm-phone');
     const teamMembers = [];
 
-    if (typeVal === 'بەرپرسی تیم') {
-
-        document.querySelectorAll('.team-member-input').forEach((input,idx) => {
-
-            teamMembers.push({
-                index:idx+1,
-                name:input.value.trim()
-            });
-
-        });
-
+    for (let i = 0; i < 20; i++) {
+        const name = names[i].value.trim();
+        const phone = phones[i].value.trim();
+        if (name && phone) {
+            teamMembers.push({ index: i + 1, name, phone });
+        }
     }
 
+    if (teamMembers.length < 20) {
+        setAlert('createTeamAlert', 'تکایە ٢٠ ئەندامەکە بنوسە', true);
+        return;
+    }
 
+    const btn = document.getElementById('step2Btn');
+    btn.disabled = true;
+
+    try {
+        const res = await apiCall({
+            action: 'saveTeamMembersBatch',
+            teamName: pendingTeamAccount.teamName,
+            username: pendingTeamAccount.username,
+            password: pendingTeamAccount.password,
+            teamMembers
+        });
+        if (!res.ok && res.status !== 'success') {
+            setAlert('createTeamAlert', res.message || 'تکایە ٢٠ ئەندامەکە بنوسە', true);
+            btn.disabled = false;
+            return;
+        }
+
+        setAlert('createTeamAlert', 'هەر ٢٠ ئەندامەکە بە سەرکەوتوویی لە داتاشیت تۆمار کران.', false);
+        document.getElementById('step1AccountForm').reset();
+        cancelStep2();
+        loadTeamsFromSheet(true);
+    } catch (err) {
+        setAlert('createTeamAlert', 'کێشە لە پەیوەندی بە Google Sheet: ' + err.message, true);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function deleteTeam(teamName) {
+    const adminKey = prompt('کۆدی نهێنی بەڕێوەبەر بنووسە بۆ سڕینەوەی تیم:');
+    if (!adminKey) return;
+    if (!confirm(`دڵنیایت لە سڕینەوەی تیمی (${teamName}) و ئەندامەکانی؟`)) return;
+
+    try {
+        const res = await apiCall({ action: 'deleteTeam', teamName, adminKey: adminKey.trim() });
+        if (!res.ok && res.status !== 'success') {
+            setAlert('createTeamAlert', res.message || 'سڕینەوە سەرکەوتوو نەبوو.', true);
+            return;
+        }
+        if (currentTeamSession && currentTeamSession.teamName === teamName) {
+            currentTeamSession = null;
+        }
+        setAlert('createTeamAlert', `تیمی (${teamName}) سڕایەوە.`, false);
+        loadTeamsFromSheet(true);
+    } catch (err) {
+        setAlert('createTeamAlert', 'کێشە لە پەیوەندی بە Google Sheet: ' + err.message, true);
+    }
+}
+
+async function loadTeamsFromSheet(renderHub) {
+    const grid = document.getElementById('teamsListGrid');
+    if (renderHub) grid.innerHTML = 'بارکردنی تیمەکان...';
+    try {
+        const data = await apiCall({ action: 'getTeams' });
+        if (data.ok && Array.isArray(data.teams)) {
+            teamsCache = data.teams;
+            const sel = document.getElementById('memberTeamSelect');
+            sel.innerHTML = '<option value="">بێ تیم / گشتی</option>' +
+                teamsCache.map(t => `<option value="${escapeAttr(t.teamName)}">${escapeHtml(t.teamName)}</option>`).join('');
+            if (renderHub) {
+                grid.innerHTML = teamsCache.length ? teamsCache.map(t => `
+                    <div class="team-tile">
+                        <h4><i class="fa-solid fa-people-group"></i> ${escapeHtml(t.teamName)}</h4>
+                        <small>بەرپرس: ${escapeHtml(t.leaderName || t.username)} | یوزەرنەیم: ${escapeHtml(t.username)} | ئەندام: ${Number(t.membersCount || 0)}</small>
+                        <div class="tile-actions">
+                            <button type="button" class="start-btn" style="padding:8px 14px;font-size:.9rem;"
+                                onclick="openTeamLogin('${escapeAttr(t.teamName)}','${escapeAttr(t.username)}')">
+                                چوونەژوورەوە
+                            </button>
+                            <button type="button" class="danger-btn" style="padding:8px 12px;font-size:.9rem;"
+                                onclick="deleteTeam('${escapeAttr(t.teamName)}')">
+                                <i class="fa-solid fa-trash"></i> سڕینەوە
+                            </button>
+                        </div>
+                    </div>
+                `).join('') : '<p>هیچ تیمێک لە Google Sheet نەدۆزرایەوە.</p>';
+            }
+        }
+    } catch (err) {
+        if (renderHub) grid.innerHTML = 'کێشە لە پەیوەندی بە Google Sheet: ' + escapeHtml(err.message);
+    }
+}
+
+function openTeamLogin(teamName, username) {
+    selectedTeam = { teamName, username };
+    document.getElementById('teamLoginTitle').innerText = `چوونەژوورەوە — ${teamName}`;
+    document.getElementById('teamUsername').value = username || '';
+    document.getElementById('teamPassword').value = '';
+    document.getElementById('teamLoginAlert').style.display = 'none';
+    showSection('teamLoginCard');
+}
+
+async function loginTeamLeader(e) {
+    e.preventDefault();
+    try {
+        const username = document.getElementById('teamUsername').value.trim();
+        const res = await apiCall({
+            action: 'loginTeam',
+            teamName: selectedTeam?.teamName || '',
+            username,
+            password: document.getElementById('teamPassword').value
+        });
+        if (!res.ok && res.status !== 'success') {
+            setAlert('teamLoginAlert', res.message || 'هەڵەیە.', true);
+            return;
+        }
+        currentTeamSession = {
+            teamName: res.teamName,
+            leaderName: res.leaderName || username,
+            username,
+            password: document.getElementById('teamPassword').value,
+            members: res.members || []
+        };
+        document.getElementById('teamDashTitle').innerText = `تیمی: ${res.teamName}`;
+        document.getElementById('teamLeaderBadge').innerText = `بەرپرسی تیم: ${currentTeamSession.leaderName}`;
+        renderTeamMembersTable();
+        showSection('teamDashboardCard');
+    } catch (err) {
+        setAlert('teamLoginAlert', 'کێشە لە پەیوەندی: ' + err.message, true);
+    }
+}
+
+function logoutTeam() { currentTeamSession = null; openTeamsHub(); }
+
+function renderTeamMembersTable() {
+    const tbody = document.getElementById('teamMembersTableBody');
+    const list = currentTeamSession?.members || [];
+    tbody.innerHTML = list.length
+        ? list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.phone)}</td></tr>`).join('')
+        : '<tr><td colspan="3" style="text-align:center;">هیچ ئەندامێک تۆمار نەکراوە.</td></tr>';
+}
+
+async function addTeamMember(e) {
+    e.preventDefault();
+    const name = document.getElementById('newTeamMemberName').value.trim();
+    const phone = document.getElementById('newTeamMemberPhone').value.trim();
+    try {
+        const res = await apiCall({
+            action: 'addTeamMember',
+            teamName: currentTeamSession.teamName,
+            username: currentTeamSession.username,
+            password: currentTeamSession.password,
+            name, phone
+        });
+        if (!res.ok && res.status !== 'success') {
+            setAlert('teamDashAlert', res.message || 'دووبارەیە.', true);
+            return;
+        }
+        currentTeamSession.members = res.members || [];
+        renderTeamMembersTable();
+        e.target.reset();
+        setAlert('teamDashAlert', 'بە سەرکەوتوویی زیاد کرا.', false);
+    } catch (err) {
+        setAlert('teamDashAlert', 'کێشە لە پەیوەندی: ' + err.message, true);
+    }
+}
+
+async function submitData(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+
+    const membershipType = document.getElementById('membershipType').value;
+    const teamMembers = [];
+    if (membershipType === 'بەرپرسی تیم') {
+        const names = document.querySelectorAll('.tm-name');
+        const phones = document.querySelectorAll('.tm-phone');
+        for (let i = 0; i < 10; i++) {
+            teamMembers.push({ index: i + 1, name: names[i].value.trim(), phone: phones[i].value.trim() });
+        }
+    }
+
+    const voterStatus = document.getElementById('voterStatus').value;
     const record = {
-
-        id:'EY-' + Date.now().toString().slice(-6),
-
-        timestamp:new Date().toLocaleString('ku-IQ'),
-
-        fullName:fullNameVal,
-
-        phone:phoneVal,
-
-        gender:genderVal,
-
-        email:emailVal,
-
-        city:cityVal,
-
-        committee:committeeVal,
-
-        educationLevel:eduLevelVal,
-
-        educationDetail:eduDetailVal,
-
-        age:ageVal,
-
-        voterStatus:voterStatusVal,
-
-        voterCard:voterCardVal,
-
-        membershipType:typeVal,
-
-        teamMembers:teamMembers
-
+        id: 'EY-' + Date.now().toString().slice(-6),
+        timestamp: new Date().toLocaleString('ku-IQ'),
+        fullName: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        gender: document.getElementById('gender').value,
+        email: document.getElementById('email').value.trim(),
+        city: document.getElementById('city').value,
+        committee: document.getElementById('committee').value,
+        teamName: document.getElementById('memberTeamSelect').value,
+        educationLevel: document.getElementById('educationLevel').value,
+        educationDetail: document.getElementById('educationDetail').value.trim(),
+        age: document.getElementById('age').value,
+        voterStatus,
+        voterCard: voterStatus === 'وەرگرتۆتەوە' ? document.getElementById('voterCard').value.trim() : 'وەرنەگیراوە',
+        membershipType,
+        teamMembers
     };
 
-
     try {
-
-        saveRecordLocally(record);
-
-    } catch(err) {
-
-        alert('کێشەیەک لە پاشەکەوتکردنی زانیارییەکان هەیە.');
-
-        submitBtn.disabled = false;
-
-        submitBtn.innerText = 'تۆمارکردن';
-
+        const res = await apiCall({ action: 'registerMember', ...record });
+        if (!res.ok && res.status !== 'success') {
+            setAlert('regAlert', res.message || 'ناو یان ژمارەی مۆبایل دووبارەیە.', true);
+            btn.disabled = false;
+            return;
+        }
+    } catch (err) {
+        setAlert('regAlert', 'کێشە لە ناردن بۆ Google Sheet: ' + err.message, true);
+        btn.disabled = false;
         return;
-
     }
 
-
-    const payload = {
-
-        id:record.id,
-
-        timestamp:record.timestamp,
-
-        fullName:record.fullName,
-
-        phone:record.phone,
-
-        gender:record.gender,
-
-        email:record.email,
-
-        city:record.city,
-
-        committee:record.committee,
-
-        education:`${record.educationLevel}: ${record.educationDetail}`,
-
-        age:record.age,
-
-        voterStatus:record.voterStatus,
-
-        voterCard:record.voterCard,
-
-        membershipType:record.membershipType,
-
-        teamMembers:teamMembers.length
-            ? teamMembers.map(m => `${m.index}. ${m.name}`).join(' - ')
-            : 'نییە'
-
-    };
-
-
-    try {
-
-        await fetch(scriptURL, {
-
-            method:'POST',
-
-            mode:'no-cors',
-
-            headers:{
-                'Content-Type':'text/plain;charset=utf-8'
-            },
-
-            body:JSON.stringify(payload)
-
-        });
-
-    } catch(err) {
-
-        console.warn('Google Script sync note:',err);
-
-    }
-
-
-    document.getElementById('formCard').style.display = 'none';
-
-    document.getElementById('successSection').style.display = 'block';
-
-    window.scrollTo({top:0,behavior:'smooth'});
-
+    showSection('successSection');
 }
 
-
-// چوونەژوورەوەی بەڕێوەبەر
-function checkAdminPassword() {
-
-    const pass = prompt('تکایە کۆدی چوونەژوورەوەی بەڕێوەبەر بنووسە:');
-
-    if (pass === adminCode) {
-
-        let visits = parseInt(
-            localStorage.getItem('adminLoginCount') || '0',
-            10
-        ) + 1;
-
-        localStorage.setItem('adminLoginCount',visits);
-
-        document.getElementById('adminSection').style.display = 'block';
-
-        document.getElementById('loginCountDisplay').innerHTML =
-        `ژمارەی جارەکانی چوونەژوورەوە: ${visits} جار`;
-
-        renderAdminIdCards();
-
-        document.getElementById('adminSection').scrollIntoView({
-            behavior:'smooth'
-        });
-
-    } else if (pass !== null) {
-
-        alert('کۆدەکە هەڵەیە!');
-
-    }
-
+function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
-
-
-// داخستنی بەشی بەڕێوەبەر
-function hideAdmin() {
-
-    document.getElementById('adminSection').style.display = 'none';
-
-}
-
-
-// پاراستنی نیشاندانی دەق
-function escapeHtml(str) {
-
-    return String(str || '').replace(/[&<>"']/g,s => ({
-
-        '&':'&amp;',
-
-        '<':'&lt;',
-
-        '>':'&gt;',
-
-        '"':'&quot;',
-
-        "'":'&#39;'
-
-    }[s]));
-
-}
-
-
-// پیشاندانی هەویەکان
-function renderAdminIdCards() {
-
-    const container = document.getElementById('adminCardsContent');
-
-    const records = JSON.parse(
-        localStorage.getItem(LOCAL_STORAGE_KEY) || '[]'
-    );
-
-    if (!records.length) {
-
-        container.innerHTML = `
-            <p style="text-align:center;padding:1rem;">
-                هیچ هەویەیەکی تۆمارکراو نییە.
-            </p>
-        `;
-
-        return;
-
-    }
-
-
-    const cardsHtml = records.map(rec => {
-
-        const teamHtml = (rec.teamMembers && rec.teamMembers.length)
-
-            ? `
-                <div class="sub-list-box">
-                    <strong>ئەندامانی تیم:</strong><br>
-                    ${rec.teamMembers.map(m =>
-                        `${m.index}. ${escapeHtml(m.name)}`
-                    ).join('<br>')}
-                </div>
-            `
-
-            : '';
-
-
-        return `
-
-            <div class="member-id-card">
-
-                <div class="member-id-header">
-
-                    <h4>هەویەی ئەندامێتی — بەشی گەنجان</h4>
-
-                    <span class="member-id-badge">
-                        ${escapeHtml(rec.id)}
-                    </span>
-
-                </div>
-
-                <div class="member-id-body">
-
-                    <p><strong>ناوی سیانی:</strong> ${escapeHtml(rec.fullName)}</p>
-
-                    <p><strong>ژمارە تەلەفۆن:</strong> ${escapeHtml(rec.phone)}</p>
-
-                    <p><strong>ڕەگەز:</strong> ${escapeHtml(rec.gender)}</p>
-
-                    <p><strong>ئیمەیل:</strong> ${escapeHtml(rec.email)}</p>
-
-                    <p><strong>شار:</strong> ${escapeHtml(rec.city)}</p>
-
-                    <p><strong>سنوری کۆمیتە:</strong> ${escapeHtml(rec.committee)}</p>
-
-                    <p><strong>ئاستی خوێندن:</strong>
-                    ${escapeHtml(rec.educationLevel)}
-                    (${escapeHtml(rec.educationDetail)})</p>
-
-                    <p><strong>تەمەن:</strong> ${escapeHtml(rec.age)}</p>
-
-                    <p><strong>دۆخی کارتی دەنگدان:</strong>
-                    ${escapeHtml(rec.voterStatus || 'نادیار')}</p>
-
-                    <p><strong>ژمارەی کارتی دەنگدان:</strong>
-                    ${escapeHtml(rec.voterCard)}</p>
-
-                    <p><strong>جۆری ئەندامێتی:</strong>
-                    ${escapeHtml(rec.membershipType)}</p>
-
-                    <p><strong>کاتی تۆمارکردن:</strong>
-                    ${escapeHtml(rec.timestamp)}</p>
-
-                    ${teamHtml}
-
-                </div>
-
-            </div>
-
-        `;
-
-    }).join('');
-
-
-    container.innerHTML = `
-        <div class="admin-cards-grid">
-            ${cardsHtml}
-        </div>
-    `;
-
-}
-
+function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 </script>
-
 </body>
 </html>
